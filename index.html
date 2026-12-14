@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegean Drive Direct, Island Car Rental System Demo</title>
+  <meta name="description" content="Live direct-booking calculator, 24/7 EN/EL AI concierge, and 2-minute digital pickup pass demo for Greek island car rentals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="wordmark" href="#top">Aegean Drive Direct</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#concierge">Concierge</a>
+        <a href="#checkin">Port Check-in</a>
+        <a href="https://rafail-vasilakis.github.io/portfolio/" target="_blank" rel="noopener">Built by Rafail Vasilakis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Direct island bookings without broker fees.</h1>
+          <p class="lead">Quote vehicles, answer tourist questions, and pre-sign contracts before port arrival.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#concierge">Test AI Concierge</a>
+            <a class="btn btn--outline" href="#checkin">Try 2-Min Check-in</a>
+          </div>
+        </div>
+
+        <div class="quote-plate" aria-label="Direct quote calculator">
+          <div class="plate-head">
+            <span class="plate-title">Instant Direct Quote</span>
+            <span class="live-tag">0% Broker Fee</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="hub">Pickup port or airport</label>
+              <select id="hub">
+                <option value="syros_port">Syros Port (Ermoupolis)</option>
+                <option value="syros_airport">Syros Airport (JSY)</option>
+                <option value="paros_port">Paros Port (Parikia)</option>
+                <option value="chania_airport">Chania Airport (CHQ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="car">Vehicle group</label>
+              <select id="car">
+                <option value="compact">Compact Manual (€42/day)</option>
+                <option value="suv">Automatic SUV (€74/day)</option>
+                <option value="cabrio">Convertible (€88/day)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="days">Rental days</label>
+              <input id="days" type="number" min="1" max="30" value="4">
+            </div>
+          </div>
+          <div class="summary-bar">
+            <div>
+              <div id="quote-total" class="summary-price">€168</div>
+              <div id="quote-note" class="summary-note">Compact Manual, 4 days at Syros Port (Ermoupolis)</div>
+            </div>
+            <div id="quote-saved" class="summary-badge">Saves €30 fee</div>
+          </div>
+          <a id="send-wa-btn" class="btn btn--primary" href="mailto:rafaelrv31732@gmail.com">Request Direct Hold</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-ink" id="concierge">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2>24/7 Tourist Concierge</h2>
+            <p class="band-sub">Answers ferry delays, insurance, and deposit questions overnight in the guest language before sending leads straight to your phone.</p>
+          </div>
+          <div class="cell-picker" role="group" aria-label="Concierge language">
+            <button type="button" class="cell-btn" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="cell-btn" data-lang="el" aria-pressed="false">Greek</button>
+          </div>
+        </div>
+
+        <div class="concierge-grid">
+          <div class="prompt-list" role="group" aria-label="Sample guest questions">
+            <button type="button" class="prompt-btn" data-topic="ferry" aria-pressed="true">Late ferry at 22:30?</button>
+            <button type="button" class="prompt-btn" data-topic="deposit" aria-pressed="false">No credit card hold?</button>
+            <button type="button" class="prompt-btn" data-topic="insurance" aria-pressed="false">Child seats included?</button>
+          </div>
+
+          <article class="answer-plate" aria-live="polite">
+            <div id="concierge-q" class="answer-q">Ferry arrives at 22:30. Do you still deliver?</div>
+            <p id="concierge-a" class="answer-a">Yes. We track evening ferry arrivals live. Our agent waits outside Ermoupolis or Parikia gate with keys and pre-signed pass ready.</p>
+            <div id="concierge-meta" class="answer-meta">Zero late-night surprise fee when pre-booked online</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checkin">
+      <div class="container handoff-grid">
+        <div>
+          <h2>Two-minute port handoff</h2>
+          <p class="lead">Built with self-hosted e-signing so renters approve terms before disembarking instead of queuing at a desk.</p>
+          <ul class="steps-list">
+            <li>Step 1: Guest receives instant quote and payment terms with no broker markup.</li>
+            <li>Step 2: Guest confirms driver details and agreement before the ferry docks.</li>
+            <li>Step 3: Agency staff verifies ID in seconds and hands over keys.</li>
+          </ul>
+        </div>
+
+        <form id="presign-form" class="sign-plate">
+          <div class="plate-head">
+            <span class="plate-title">Digital Pre-Sign Demo</span>
+            <span class="live-tag">Zero Monthly Fee</span>
+          </div>
+          <div class="field">
+            <label for="driver-name">Driver full name</label>
+            <input id="driver-name" type="text" value="Maria Papadopoulou" required>
+          </div>
+          <div class="field">
+            <label for="arrival-ref">Ferry or flight reference</label>
+            <input id="arrival-ref" type="text" value="Blue Star Ferries 17:15" required>
+          </div>
+          <button type="submit" class="btn btn--primary">Generate Pickup Pass</button>
+          <div class="pass-output" aria-live="polite">
+            <strong id="pass-status">Ready to preview pickup pass</strong>
+            <span id="pass-detail">Submit above to verify digital check-in state.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Interactive B2B Demo by Rafail Vasilakis</span>
+      <div class="footer-links">
+        <a href="https://rafail-vasilakis.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+        <a href="mailto:rafaelrv31732@gmail.com">rafaelrv31732@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
