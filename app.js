@@ -82,7 +82,7 @@
       const msg = encodeURIComponent(
         `Direct Quote Request: ${car.label} for ${days} days, pickup ${hub}. Estimated direct total: €${total}.`
       );
-      waBtn.href = `mailto:rafaelrv31732@gmail.com?subject=${encodeURIComponent('Aegean Drive Demo Booking Inquiry')}&body=${msg}`;
+      waBtn.href = `mailto:vasilakisrafail@gmail.com?subject=${encodeURIComponent('Aegean Drive Demo Booking Inquiry')}&body=${msg}`;
     }
   }
 
